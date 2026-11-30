@@ -25,5 +25,5 @@ jobs:
           docker build -t rag-starter .
           container=$(docker run -d -p 127.0.0.1:8000:8000 rag-starter)
           trap 'docker rm -f "$container"' EXIT
-          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8000/health
+          curl --retry 10 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:8000/health || { docker logs "$container"; exit 1; }
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/.env)" = 404

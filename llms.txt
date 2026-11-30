@@ -1,0 +1,9 @@
+# FastAPI RAG Starter
+
+> Local-first FastAPI retrieval-augmented generation template with an in-memory cosine vector store, citations, and pluggable answer providers.
+
+- [Source and quick start](https://github.com/skdas20/fastapi-rag-starter)
+- [Recorded API demo](https://skdas20.github.io/fastapi-rag-starter/)
+- [Provider guide](https://github.com/skdas20/fastapi-rag-starter/blob/main/docs/providers.md)
+
+Python 3.11+. Default extractive mode needs no credentials. Serve with uvicorn rag_starter.main:app. MIT license.

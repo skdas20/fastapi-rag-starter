@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fastapi-rag-starter"
+version = "1.0.0"
+description = "A local-first retrieval and generation API"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "httpx>=0.28,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1", "mypy>=1.15,<2", "build>=1.2,<2"]
+
+[tool.setuptools.packages.find]
+include = ["rag_starter*"]
+
+[tool.mypy]
+strict = true
+files = ["rag_starter"]
+
+[tool.ruff]
+target-version = "py311"

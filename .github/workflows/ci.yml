@@ -1,0 +1,29 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install '.[dev]'
+      - run: ruff check .
+      - run: mypy
+      - run: pytest
+      - run: python -m build
+      - run: python examples/build_demo.py
+      - name: Build and smoke-test Docker image
+        if: matrix.python == '3.13'
+        run: |
+          docker build -t rag-starter .
+          container=$(docker run -d -p 127.0.0.1:8000:8000 rag-starter)
+          trap 'docker rm -f "$container"' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8000/health
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/.env)" = 404

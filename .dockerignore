@@ -1,0 +1,5 @@
+*
+!pyproject.toml
+!LICENSE
+!rag_starter/
+!rag_starter/*.py
